@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Undo History for a Text Editor | DSA-II Case Study 3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="top-inner">
+      <img class="logo" src="/assets/university_logo.png" alt="ITM Skills University logo">
+      <div class="title-block">
+        <h1>Undo History for a Text Editor</h1>
+        <p class="subtitle">Data Structures and Algorithm II &middot; Case Study 3 &middot; Stacks</p>
+      </div>
+      <dl class="student">
+        <div><dt>Student</dt><dd>Ashish Gupta</dd></div>
+        <div><dt>Roll Number</dt><dd>150096725084</dd></div>
+        <div><dt>Cohort</dt><dd>Jeff Beos</dd></div>
+        <div><dt>University</dt><dd>ITM Skills University</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden" role="alert"></div>
+
+  <main>
+    <!-- ================= EDITOR + HISTORY ================= -->
+    <section class="workspace">
+
+      <div class="card editor-card">
+        <div class="card-head">
+          <h2>Editor</h2>
+          <div class="segmented" role="radiogroup" aria-label="Undo/redo implementation">
+            <button type="button" id="modeSnapshot" role="radio" aria-checked="true" class="seg active">Snapshot-based</button>
+            <button type="button" id="modeInverse" role="radio" aria-checked="false" class="seg">Inverse-operation-based</button>
+          </div>
+        </div>
+        <p class="hint" id="modeNote">
+          Switching the approach keeps your document text but <strong>clears the undo and redo history</strong>,
+          because snapshots and inverse operations are stored in different formats.
+        </p>
+
+        <div class="doc-bar">
+          <label for="doc">Document <span class="muted">(shown from the C++ editor; use the controls below to change it)</span></label>
+          <span class="count" id="count">0 characters</span>
+        </div>
+        <textarea id="doc" readonly spellcheck="false" aria-describedby="selInfo"
+                  placeholder="The document is empty. Insert some text to begin."></textarea>
+        <p class="muted small" id="selInfo">Tip: click inside the text or select part of it &ndash; the position and length boxes fill in automatically.</p>
+
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <div class="ops">
+          <div class="tabs" role="tablist" aria-label="Edit type">
+            <button type="button" class="tab active" data-op="insert" role="tab" aria-selected="true">Insert</button>
+            <button type="button" class="tab" data-op="delete" role="tab" aria-selected="false">Delete</button>
+            <button type="button" class="tab" data-op="replace" role="tab" aria-selected="false">Replace</button>
+          </div>
+
+          <div class="fields">
+            <label class="field">Position
+              <input id="position" type="text" inputmode="numeric" value="0" autocomplete="off">
+            </label>
+            <label class="field" id="lengthField">Length (characters)
+              <input id="length" type="text" inputmode="numeric" value="1" autocomplete="off">
+            </label>
+            <label class="field wide" id="textField">Text
+              <textarea id="text" rows="2" spellcheck="false" placeholder="Type the text here"></textarea>
+            </label>
+          </div>
+
+          <div class="buttons">
+            <button type="button" id="apply" class="primary">Insert text</button>
+            <span class="gap"></span>
+            <button type="button" id="undoBtn" class="undo">Undo</button>
+            <button type="button" id="redoBtn" class="redo">Redo</button>
+            <button type="button" id="clearBtn" class="quiet">Clear document</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card history-card">
+        <div class="card-head">
+          <h2>History stacks</h2>
+          <span class="pill" id="modePill">snapshot</span>
+        </div>
+        <p class="hint" id="stackNote"></p>
+
+        <div class="stacks">
+          <section class="stack-col undo-col" aria-labelledby="undoTitle">
+            <h3 id="undoTitle">Undo stack <span class="num" id="undoCount">0</span></h3>
+            <ol class="stack" id="undoList"></ol>
+            <p class="muted small" id="undoBytes"></p>
+          </section>
+          <section class="stack-col redo-col" aria-labelledby="redoTitle">
+            <h3 id="redoTitle">Redo stack <span class="num" id="redoCount">0</span></h3>
+            <ol class="stack" id="redoList"></ol>
+            <p class="muted small" id="redoBytes"></p>
+          </section>
+        </div>
+        <p class="muted small">Everything in these lists is returned by the C++ <code>TextEditor</code> object. The first item of each list is the top of that stack, the next one to be removed.</p>
+      </aside>
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="dashboard">
+      <h2>Comparison dashboard</h2>
+      <p class="lead">Measured by <code>benchmark/benchmark.cpp</code> on the same random edits for both approaches (median of 5 runs). The figures below are read live from <code>results/results.csv</code>.</p>
+
+      <div class="graphs">
+        <figure>
+          <img src="/results/runtime_comparison.png" alt="Runtime comparison graph" onerror="this.closest('figure').classList.add('missing')">
+          <figcaption>Runtime for the edits, then undo-all, then redo-all.</figcaption>
+        </figure>
+        <figure>
+          <img src="/results/memory_comparison.png" alt="Memory comparison graph" onerror="this.closest('figure').classList.add('missing')">
+          <figcaption>Memory held by the undo stack after all edits.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Short findings</h3>
+      <ul class="findings" id="findings"><li>Loading results&hellip;</li></ul>
+
+      <h3>Results table</h3>
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th rowspan="2">Document size</th>
+              <th rowspan="2">Edits</th>
+              <th colspan="2">Total time (ms)</th>
+              <th colspan="2">Undo-stack memory</th>
+              <th rowspan="2">Correct</th>
+            </tr>
+            <tr>
+              <th>Snapshot</th><th>Inverse</th><th>Snapshot</th><th>Inverse</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted small">Limits of the measurement: one machine, one kind of random edit, ASCII text; times below about 0.1 ms are close to timer noise; memory is an estimate of stored entries plus characters (allocator overhead ignored).</p>
+
+      <h3>How the two stacks work together</h3>
+      <figure class="diagram">
+        <img src="/results/two_stack_diagram.png" alt="Diagram of the undo stack and redo stack" onerror="this.closest('figure').classList.add('missing')">
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    Ashish Gupta &middot; Roll No. 150096725084 &middot; Cohort Jeff Beos &middot; School of Future Tech, ITM Skills University
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

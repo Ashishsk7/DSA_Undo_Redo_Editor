@@ -1,0 +1,10 @@
+# compiled programs
+build/
+*.o
+*.out
+*.exe
+# macOS / editor files
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc

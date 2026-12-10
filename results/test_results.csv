@@ -1,0 +1,242 @@
+test_id,test_name,mode,check,expected,actual,result
+T01,"Insert into an empty document",snapshot,"insert accepted","true","true",PASS
+T01,"Insert into an empty document",snapshot,"document","Hello","Hello",PASS
+T01,"Insert into an empty document",snapshot,"undo stack size","1","1",PASS
+T01,"Insert into an empty document",inverse,"insert accepted","true","true",PASS
+T01,"Insert into an empty document",inverse,"document","Hello","Hello",PASS
+T01,"Insert into an empty document",inverse,"undo stack size","1","1",PASS
+T02,"Insert at the beginning",snapshot,"document","Hello World","Hello World",PASS
+T02,"Insert at the beginning",inverse,"document","Hello World","Hello World",PASS
+T03,"Insert at the end",snapshot,"document","Hello World","Hello World",PASS
+T03,"Insert at the end",inverse,"document","Hello World","Hello World",PASS
+T04,"Insert in the middle",snapshot,"document","HeXYllo","HeXYllo",PASS
+T04,"Insert in the middle",inverse,"document","HeXYllo","HeXYllo",PASS
+T05,"Delete text",snapshot,"delete accepted","true","true",PASS
+T05,"Delete text",snapshot,"document","Hello","Hello",PASS
+T05,"Delete text",inverse,"delete accepted","true","true",PASS
+T05,"Delete text",inverse,"document","Hello","Hello",PASS
+T06,"Replace text",snapshot,"replace accepted","true","true",PASS
+T06,"Replace text",snapshot,"document","Hello There","Hello There",PASS
+T06,"Replace text",inverse,"replace accepted","true","true",PASS
+T06,"Replace text",inverse,"document","Hello There","Hello There",PASS
+T07,"Undo an insertion",snapshot,"undo accepted","true","true",PASS
+T07,"Undo an insertion",snapshot,"document after undo","","",PASS
+T07,"Undo an insertion",snapshot,"undo stack size","0","0",PASS
+T07,"Undo an insertion",snapshot,"redo stack size","1","1",PASS
+T07,"Undo an insertion",inverse,"undo accepted","true","true",PASS
+T07,"Undo an insertion",inverse,"document after undo","","",PASS
+T07,"Undo an insertion",inverse,"undo stack size","0","0",PASS
+T07,"Undo an insertion",inverse,"redo stack size","1","1",PASS
+T08,"Undo a deletion",snapshot,"document after undo","Hello World","Hello World",PASS
+T08,"Undo a deletion",inverse,"document after undo","Hello World","Hello World",PASS
+T09,"Undo a replacement",snapshot,"document after undo","Hello World","Hello World",PASS
+T09,"Undo a replacement",inverse,"document after undo","Hello World","Hello World",PASS
+T10,"Redo an insertion",snapshot,"redo accepted","true","true",PASS
+T10,"Redo an insertion",snapshot,"document after redo","Hello","Hello",PASS
+T10,"Redo an insertion",snapshot,"undo stack size","1","1",PASS
+T10,"Redo an insertion",snapshot,"redo stack size","0","0",PASS
+T10,"Redo an insertion",inverse,"redo accepted","true","true",PASS
+T10,"Redo an insertion",inverse,"document after redo","Hello","Hello",PASS
+T10,"Redo an insertion",inverse,"undo stack size","1","1",PASS
+T10,"Redo an insertion",inverse,"redo stack size","0","0",PASS
+T11,"Redo a deletion",snapshot,"document after redo","Hello","Hello",PASS
+T11,"Redo a deletion",inverse,"document after redo","Hello","Hello",PASS
+T12,"Redo a replacement",snapshot,"document after redo","Hello There","Hello There",PASS
+T12,"Redo a replacement",inverse,"document after redo","Hello There","Hello There",PASS
+T13,"Undo on an empty stack",snapshot,"undo rejected on fresh editor","false","false",PASS
+T13,"Undo on an empty stack",snapshot,"document unchanged","","",PASS
+T13,"Undo on an empty stack",snapshot,"undo rejected after undoing everything","false","false",PASS
+T13,"Undo on an empty stack",snapshot,"redo stack still has 1 item","1","1",PASS
+T13,"Undo on an empty stack",inverse,"undo rejected on fresh editor","false","false",PASS
+T13,"Undo on an empty stack",inverse,"document unchanged","","",PASS
+T13,"Undo on an empty stack",inverse,"undo rejected after undoing everything","false","false",PASS
+T13,"Undo on an empty stack",inverse,"redo stack still has 1 item","1","1",PASS
+T14,"Redo on an empty stack",snapshot,"redo rejected on fresh editor","false","false",PASS
+T14,"Redo on an empty stack",snapshot,"redo rejected when nothing was undone","false","false",PASS
+T14,"Redo on an empty stack",snapshot,"document unchanged","A","A",PASS
+T14,"Redo on an empty stack",inverse,"redo rejected on fresh editor","false","false",PASS
+T14,"Redo on an empty stack",inverse,"redo rejected when nothing was undone","false","false",PASS
+T14,"Redo on an empty stack",inverse,"document unchanged","A","A",PASS
+T15,"New edit after undo clears redo history",snapshot,"document after undo","A","A",PASS
+T15,"New edit after undo clears redo history",snapshot,"redo stack size before new edit","1","1",PASS
+T15,"New edit after undo clears redo history",snapshot,"document after new edit","AC","AC",PASS
+T15,"New edit after undo clears redo history",snapshot,"redo stack size after new edit","0","0",PASS
+T15,"New edit after undo clears redo history",snapshot,"redo rejected after new edit","false","false",PASS
+T15,"New edit after undo clears redo history",snapshot,"document unchanged by failed redo","AC","AC",PASS
+T15,"New edit after undo clears redo history",inverse,"document after undo","A","A",PASS
+T15,"New edit after undo clears redo history",inverse,"redo stack size before new edit","1","1",PASS
+T15,"New edit after undo clears redo history",inverse,"document after new edit","AC","AC",PASS
+T15,"New edit after undo clears redo history",inverse,"redo stack size after new edit","0","0",PASS
+T15,"New edit after undo clears redo history",inverse,"redo rejected after new edit","false","false",PASS
+T15,"New edit after undo clears redo history",inverse,"document unchanged by failed redo","AC","AC",PASS
+T16,"Invalid positions are rejected",snapshot,"insert at -1 rejected","false","false",PASS
+T16,"Invalid positions are rejected",snapshot,"insert at 6 rejected (length is 5)","false","false",PASS
+T16,"Invalid positions are rejected",snapshot,"delete at 5 rejected (last index is 4)","false","false",PASS
+T16,"Invalid positions are rejected",snapshot,"delete at -1 rejected","false","false",PASS
+T16,"Invalid positions are rejected",snapshot,"replace at 5 rejected","false","false",PASS
+T16,"Invalid positions are rejected",snapshot,"replace at -2 rejected","false","false",PASS
+T16,"Invalid positions are rejected",snapshot,"document unchanged","Hello","Hello",PASS
+T16,"Invalid positions are rejected",snapshot,"undo stack still empty (invalid edits not stored)","0","0",PASS
+T16,"Invalid positions are rejected",inverse,"insert at -1 rejected","false","false",PASS
+T16,"Invalid positions are rejected",inverse,"insert at 6 rejected (length is 5)","false","false",PASS
+T16,"Invalid positions are rejected",inverse,"delete at 5 rejected (last index is 4)","false","false",PASS
+T16,"Invalid positions are rejected",inverse,"delete at -1 rejected","false","false",PASS
+T16,"Invalid positions are rejected",inverse,"replace at 5 rejected","false","false",PASS
+T16,"Invalid positions are rejected",inverse,"replace at -2 rejected","false","false",PASS
+T16,"Invalid positions are rejected",inverse,"document unchanged","Hello","Hello",PASS
+T16,"Invalid positions are rejected",inverse,"undo stack still empty (invalid edits not stored)","0","0",PASS
+T17,"Empty text is rejected",snapshot,"insert of empty text rejected","false","false",PASS
+T17,"Empty text is rejected",snapshot,"replace with empty text rejected","false","false",PASS
+T17,"Empty text is rejected",snapshot,"document unchanged","Hello","Hello",PASS
+T17,"Empty text is rejected",snapshot,"undo stack size","0","0",PASS
+T17,"Empty text is rejected",inverse,"insert of empty text rejected","false","false",PASS
+T17,"Empty text is rejected",inverse,"replace with empty text rejected","false","false",PASS
+T17,"Empty text is rejected",inverse,"document unchanged","Hello","Hello",PASS
+T17,"Empty text is rejected",inverse,"undo stack size","0","0",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"delete of length 0 rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"delete of length -3 rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"delete beyond the end rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"replace of length 0 rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"replace beyond the end rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"document unchanged","Hello","Hello",PASS
+T18,"Zero-length and too-long deletions are rejected",snapshot,"undo stack size","0","0",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"delete of length 0 rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"delete of length -3 rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"delete beyond the end rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"replace of length 0 rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"replace beyond the end rejected","false","false",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"document unchanged","Hello","Hello",PASS
+T18,"Zero-length and too-long deletions are rejected",inverse,"undo stack size","0","0",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"insert at position 0","Xabc","Xabc",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"insert at position == length","XabcY","XabcY",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"delete first character","abcY","abcY",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"delete last character","abc","abc",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"replace last character","abZ","abZ",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"delete the whole document","","",PASS
+T19,"Boundary positions (first, last, whole document)",snapshot,"six undos restore the starting text","abc","abc",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"insert at position 0","Xabc","Xabc",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"insert at position == length","XabcY","XabcY",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"delete first character","abcY","abcY",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"delete last character","abc","abc",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"replace last character","abZ","abZ",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"delete the whole document","","",PASS
+T19,"Boundary positions (first, last, whole document)",inverse,"six undos restore the starting text","abc","abc",PASS
+T20,"Multiple consecutive undos",snapshot,"after five inserts","abcde","abcde",PASS
+T20,"Multiple consecutive undos",snapshot,"after three undos","ab","ab",PASS
+T20,"Multiple consecutive undos",snapshot,"undo stack size","2","2",PASS
+T20,"Multiple consecutive undos",snapshot,"redo stack size","3","3",PASS
+T20,"Multiple consecutive undos",inverse,"after five inserts","abcde","abcde",PASS
+T20,"Multiple consecutive undos",inverse,"after three undos","ab","ab",PASS
+T20,"Multiple consecutive undos",inverse,"undo stack size","2","2",PASS
+T20,"Multiple consecutive undos",inverse,"redo stack size","3","3",PASS
+T21,"Multiple consecutive redos",snapshot,"after five undos","","",PASS
+T21,"Multiple consecutive redos",snapshot,"after three redos","abc","abc",PASS
+T21,"Multiple consecutive redos",snapshot,"undo stack size","3","3",PASS
+T21,"Multiple consecutive redos",snapshot,"redo stack size","2","2",PASS
+T21,"Multiple consecutive redos",inverse,"after five undos","","",PASS
+T21,"Multiple consecutive redos",inverse,"after three redos","abc","abc",PASS
+T21,"Multiple consecutive redos",inverse,"undo stack size","3","3",PASS
+T21,"Multiple consecutive redos",inverse,"redo stack size","2","2",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"two edits","Hello World","Hello World",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"undo","Hello","Hello",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"redo","Hello World","Hello World",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"new edit after undo","Hello!","Hello!",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"redo is now impossible","false","false",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"undo the new edit","Hello","Hello",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"undo the first edit","","",PASS
+T22,"edit-edit-undo-redo-new edit sequence",snapshot,"one more undo is rejected","false","false",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"two edits","Hello World","Hello World",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"undo","Hello","Hello",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"redo","Hello World","Hello World",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"new edit after undo","Hello!","Hello!",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"redo is now impossible","false","false",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"undo the new edit","Hello","Hello",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"undo the first edit","","",PASS
+T22,"edit-edit-undo-redo-new edit sequence",inverse,"one more undo is rejected","false","false",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"undo count before switch","1","1",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"redo count before switch","1","1",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"switch to same mode accepted","true","true",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"same-mode switch keeps history","1","1",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"document kept after switch","Hello","Hello",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"undo stack cleared by switch","0","0",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"redo stack cleared by switch","0","0",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"undo rejected right after switch","false","false",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"edit in new mode","Hello there","Hello there",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"undo in new mode","Hello","Hello",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"document kept after switching back","Hello","Hello",PASS
+T23,"Switching implementation keeps text, clears history",snapshot,"history cleared again","0","0",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"undo count before switch","1","1",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"redo count before switch","1","1",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"switch to same mode accepted","true","true",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"same-mode switch keeps history","1","1",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"document kept after switch","Hello","Hello",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"undo stack cleared by switch","0","0",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"redo stack cleared by switch","0","0",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"undo rejected right after switch","false","false",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"edit in new mode","Hello there","Hello there",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"undo in new mode","Hello","Hello",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"document kept after switching back","Hello","Hello",PASS
+T23,"Switching implementation keeps text, clears history",inverse,"history cleared again","0","0",PASS
+T24,"Edits on an empty document are rejected",snapshot,"delete on empty document rejected","false","false",PASS
+T24,"Edits on an empty document are rejected",snapshot,"replace on empty document rejected","false","false",PASS
+T24,"Edits on an empty document are rejected",snapshot,"clear on empty document rejected","false","false",PASS
+T24,"Edits on an empty document are rejected",snapshot,"undo stack size","0","0",PASS
+T24,"Edits on an empty document are rejected",snapshot,"document","","",PASS
+T24,"Edits on an empty document are rejected",inverse,"delete on empty document rejected","false","false",PASS
+T24,"Edits on an empty document are rejected",inverse,"replace on empty document rejected","false","false",PASS
+T24,"Edits on an empty document are rejected",inverse,"clear on empty document rejected","false","false",PASS
+T24,"Edits on an empty document are rejected",inverse,"undo stack size","0","0",PASS
+T24,"Edits on an empty document are rejected",inverse,"document","","",PASS
+T25,"Invalid edit does not clear redo history",snapshot,"invalid insert rejected","false","false",PASS
+T25,"Invalid edit does not clear redo history",snapshot,"redo stack NOT cleared by an invalid edit","1","1",PASS
+T25,"Invalid edit does not clear redo history",snapshot,"redo still works","A","A",PASS
+T25,"Invalid edit does not clear redo history",inverse,"invalid insert rejected","false","false",PASS
+T25,"Invalid edit does not clear redo history",inverse,"redo stack NOT cleared by an invalid edit","1","1",PASS
+T25,"Invalid edit does not clear redo history",inverse,"redo still works","A","A",PASS
+T26,"Clear document can be undone and redone",snapshot,"clear accepted","true","true",PASS
+T26,"Clear document can be undone and redone",snapshot,"document after clear","","",PASS
+T26,"Clear document can be undone and redone",snapshot,"undo restores the cleared text","Hello","Hello",PASS
+T26,"Clear document can be undone and redone",snapshot,"redo clears again","","",PASS
+T26,"Clear document can be undone and redone",inverse,"clear accepted","true","true",PASS
+T26,"Clear document can be undone and redone",inverse,"document after clear","","",PASS
+T26,"Clear document can be undone and redone",inverse,"undo restores the cleared text","Hello","Hello",PASS
+T26,"Clear document can be undone and redone",inverse,"redo clears again","","",PASS
+T27,"New lines and symbols",snapshot,"length counts the new line as 1 character","11","11",PASS
+T27,"New lines and symbols",snapshot,"replace the new line","line1 & line2","line1 & line2",PASS
+T27,"New lines and symbols",snapshot,"undo","line1\nline2","line1\nline2",PASS
+T27,"New lines and symbols",inverse,"length counts the new line as 1 character","11","11",PASS
+T27,"New lines and symbols",inverse,"replace the new line","line1 & line2","line1 & line2",PASS
+T27,"New lines and symbols",inverse,"undo","line1\nline2","line1\nline2",PASS
+T28,"History shows the top of each stack",snapshot,"history lines","2","2",PASS
+T28,"History shows the top of each stack",snapshot,"top of undo stack (snapshot taken before the last edit)","Snapshot of 2 chars: ""Hi""","Snapshot of 2 chars: ""Hi""",PASS
+T28,"History shows the top of each stack",snapshot,"redo history lines","1","1",PASS
+T28,"History shows the top of each stack",snapshot,"top of redo stack","Snapshot of 3 chars: ""Hi!""","Snapshot of 3 chars: ""Hi!""",PASS
+T28,"History shows the top of each stack",inverse,"history lines","2","2",PASS
+T28,"History shows the top of each stack",inverse,"top of undo stack (inverse of the last edit)","DELETE at 2: ""!""","DELETE at 2: ""!""",PASS
+T28,"History shows the top of each stack",inverse,"redo history lines","1","1",PASS
+T28,"History shows the top of each stack",inverse,"top of redo stack","INSERT at 2: ""!""","INSERT at 2: ""!""",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"new stack is empty","true","true",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"pop on empty stack returns default 0","0","0",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"size after 3 pushes","3","3",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"peek shows the top (30)","30","30",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"peek does not remove","3","3",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"first pop is 30 (LIFO)","30","30",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"second pop is 20 (LIFO)","20","20",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"third pop is 10 (LIFO)","10","10",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"empty after popping everything","true","true",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"size after clear","0","0",PASS
+T29,"Custom Stack class (LIFO, peek, clear, empty)",both/none,"empty after clear","true","true",PASS
+T30,"Memory estimate: snapshot vs inverse",both/none,"snapshot history stores at least 5 full copies (>= 50000 bytes)","true","true",PASS
+T30,"Memory estimate: snapshot vs inverse",both/none,"inverse history is tiny (< 1000 bytes)","true","true",PASS
+T30,"Memory estimate: snapshot vs inverse",both/none,"snapshot history is larger than inverse history","true","true",PASS
+T30,"Memory estimate: snapshot vs inverse",both/none,"both documents are identical","xxxxxaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","xxxxxaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",PASS
+T31,"Same script on both approaches gives the same text",both/none,"snapshot final document","The slow brown fox","The slow brown fox",PASS
+T31,"Same script on both approaches gives the same text",both/none,"inverse final document","The slow brown fox","The slow brown fox",PASS
+T31,"Same script on both approaches gives the same text",both/none,"both approaches give the same document","The slow brown fox","The slow brown fox",PASS
+T31,"Same script on both approaches gives the same text",both/none,"snapshot undo stack size (E1, E2, E3 remain)","3","3",PASS
+T31,"Same script on both approaches gives the same text",both/none,"inverse undo stack size (E1, E2, E3 remain)","3","3",PASS
+T31,"Same script on both approaches gives the same text",both/none,"snapshot redo stack size (E6, E5 waiting)","2","2",PASS
+T31,"Same script on both approaches gives the same text",both/none,"inverse redo stack size (E6, E5 waiting)","2","2",PASS
+T32,"4000 random actions compared with an independent oracle",both/none,"the random run really mixed all kinds of actions (4000 steps: 1930 edits, 699 undos, 139 redos, 1232 rejected)","true","true",PASS
+T32,"4000 random actions compared with an independent oracle",both/none,"steps where snapshot / inverse / oracle disagreed","0","0",PASS
+T32,"4000 random actions compared with an independent oracle",both/none,"final documents of both approaches are identical (length 1490)","true","true",PASS

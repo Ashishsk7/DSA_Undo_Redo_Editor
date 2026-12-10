@@ -1,0 +1,375 @@
+=== Automated tests: Stack + Undo/Redo (snapshot and inverse) ===
+
+== T01 Insert into an empty document [snapshot]
+  [PASS] insert accepted | expected: "true" | actual: "true"
+  [PASS] document | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "1" | actual: "1"
+
+== T01 Insert into an empty document [inverse]
+  [PASS] insert accepted | expected: "true" | actual: "true"
+  [PASS] document | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "1" | actual: "1"
+
+== T02 Insert at the beginning [snapshot]
+  [PASS] document | expected: "Hello World" | actual: "Hello World"
+
+== T02 Insert at the beginning [inverse]
+  [PASS] document | expected: "Hello World" | actual: "Hello World"
+
+== T03 Insert at the end [snapshot]
+  [PASS] document | expected: "Hello World" | actual: "Hello World"
+
+== T03 Insert at the end [inverse]
+  [PASS] document | expected: "Hello World" | actual: "Hello World"
+
+== T04 Insert in the middle [snapshot]
+  [PASS] document | expected: "HeXYllo" | actual: "HeXYllo"
+
+== T04 Insert in the middle [inverse]
+  [PASS] document | expected: "HeXYllo" | actual: "HeXYllo"
+
+== T05 Delete text [snapshot]
+  [PASS] delete accepted | expected: "true" | actual: "true"
+  [PASS] document | expected: "Hello" | actual: "Hello"
+
+== T05 Delete text [inverse]
+  [PASS] delete accepted | expected: "true" | actual: "true"
+  [PASS] document | expected: "Hello" | actual: "Hello"
+
+== T06 Replace text [snapshot]
+  [PASS] replace accepted | expected: "true" | actual: "true"
+  [PASS] document | expected: "Hello There" | actual: "Hello There"
+
+== T06 Replace text [inverse]
+  [PASS] replace accepted | expected: "true" | actual: "true"
+  [PASS] document | expected: "Hello There" | actual: "Hello There"
+
+== T07 Undo an insertion [snapshot]
+  [PASS] undo accepted | expected: "true" | actual: "true"
+  [PASS] document after undo | expected: "" | actual: ""
+  [PASS] undo stack size | expected: "0" | actual: "0"
+  [PASS] redo stack size | expected: "1" | actual: "1"
+
+== T07 Undo an insertion [inverse]
+  [PASS] undo accepted | expected: "true" | actual: "true"
+  [PASS] document after undo | expected: "" | actual: ""
+  [PASS] undo stack size | expected: "0" | actual: "0"
+  [PASS] redo stack size | expected: "1" | actual: "1"
+
+== T08 Undo a deletion [snapshot]
+  [PASS] document after undo | expected: "Hello World" | actual: "Hello World"
+
+== T08 Undo a deletion [inverse]
+  [PASS] document after undo | expected: "Hello World" | actual: "Hello World"
+
+== T09 Undo a replacement [snapshot]
+  [PASS] document after undo | expected: "Hello World" | actual: "Hello World"
+
+== T09 Undo a replacement [inverse]
+  [PASS] document after undo | expected: "Hello World" | actual: "Hello World"
+
+== T10 Redo an insertion [snapshot]
+  [PASS] redo accepted | expected: "true" | actual: "true"
+  [PASS] document after redo | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "1" | actual: "1"
+  [PASS] redo stack size | expected: "0" | actual: "0"
+
+== T10 Redo an insertion [inverse]
+  [PASS] redo accepted | expected: "true" | actual: "true"
+  [PASS] document after redo | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "1" | actual: "1"
+  [PASS] redo stack size | expected: "0" | actual: "0"
+
+== T11 Redo a deletion [snapshot]
+  [PASS] document after redo | expected: "Hello" | actual: "Hello"
+
+== T11 Redo a deletion [inverse]
+  [PASS] document after redo | expected: "Hello" | actual: "Hello"
+
+== T12 Redo a replacement [snapshot]
+  [PASS] document after redo | expected: "Hello There" | actual: "Hello There"
+
+== T12 Redo a replacement [inverse]
+  [PASS] document after redo | expected: "Hello There" | actual: "Hello There"
+
+== T13 Undo on an empty stack [snapshot]
+  [PASS] undo rejected on fresh editor | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "" | actual: ""
+  [PASS] undo rejected after undoing everything | expected: "false" | actual: "false"
+  [PASS] redo stack still has 1 item | expected: "1" | actual: "1"
+
+== T13 Undo on an empty stack [inverse]
+  [PASS] undo rejected on fresh editor | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "" | actual: ""
+  [PASS] undo rejected after undoing everything | expected: "false" | actual: "false"
+  [PASS] redo stack still has 1 item | expected: "1" | actual: "1"
+
+== T14 Redo on an empty stack [snapshot]
+  [PASS] redo rejected on fresh editor | expected: "false" | actual: "false"
+  [PASS] redo rejected when nothing was undone | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "A" | actual: "A"
+
+== T14 Redo on an empty stack [inverse]
+  [PASS] redo rejected on fresh editor | expected: "false" | actual: "false"
+  [PASS] redo rejected when nothing was undone | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "A" | actual: "A"
+
+== T15 New edit after undo clears redo history [snapshot]
+  [PASS] document after undo | expected: "A" | actual: "A"
+  [PASS] redo stack size before new edit | expected: "1" | actual: "1"
+  [PASS] document after new edit | expected: "AC" | actual: "AC"
+  [PASS] redo stack size after new edit | expected: "0" | actual: "0"
+  [PASS] redo rejected after new edit | expected: "false" | actual: "false"
+  [PASS] document unchanged by failed redo | expected: "AC" | actual: "AC"
+
+== T15 New edit after undo clears redo history [inverse]
+  [PASS] document after undo | expected: "A" | actual: "A"
+  [PASS] redo stack size before new edit | expected: "1" | actual: "1"
+  [PASS] document after new edit | expected: "AC" | actual: "AC"
+  [PASS] redo stack size after new edit | expected: "0" | actual: "0"
+  [PASS] redo rejected after new edit | expected: "false" | actual: "false"
+  [PASS] document unchanged by failed redo | expected: "AC" | actual: "AC"
+
+== T16 Invalid positions are rejected [snapshot]
+  [PASS] insert at -1 rejected | expected: "false" | actual: "false"
+  [PASS] insert at 6 rejected (length is 5) | expected: "false" | actual: "false"
+  [PASS] delete at 5 rejected (last index is 4) | expected: "false" | actual: "false"
+  [PASS] delete at -1 rejected | expected: "false" | actual: "false"
+  [PASS] replace at 5 rejected | expected: "false" | actual: "false"
+  [PASS] replace at -2 rejected | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack still empty (invalid edits not stored) | expected: "0" | actual: "0"
+
+== T16 Invalid positions are rejected [inverse]
+  [PASS] insert at -1 rejected | expected: "false" | actual: "false"
+  [PASS] insert at 6 rejected (length is 5) | expected: "false" | actual: "false"
+  [PASS] delete at 5 rejected (last index is 4) | expected: "false" | actual: "false"
+  [PASS] delete at -1 rejected | expected: "false" | actual: "false"
+  [PASS] replace at 5 rejected | expected: "false" | actual: "false"
+  [PASS] replace at -2 rejected | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack still empty (invalid edits not stored) | expected: "0" | actual: "0"
+
+== T17 Empty text is rejected [snapshot]
+  [PASS] insert of empty text rejected | expected: "false" | actual: "false"
+  [PASS] replace with empty text rejected | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "0" | actual: "0"
+
+== T17 Empty text is rejected [inverse]
+  [PASS] insert of empty text rejected | expected: "false" | actual: "false"
+  [PASS] replace with empty text rejected | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "0" | actual: "0"
+
+== T18 Zero-length and too-long deletions are rejected [snapshot]
+  [PASS] delete of length 0 rejected | expected: "false" | actual: "false"
+  [PASS] delete of length -3 rejected | expected: "false" | actual: "false"
+  [PASS] delete beyond the end rejected | expected: "false" | actual: "false"
+  [PASS] replace of length 0 rejected | expected: "false" | actual: "false"
+  [PASS] replace beyond the end rejected | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "0" | actual: "0"
+
+== T18 Zero-length and too-long deletions are rejected [inverse]
+  [PASS] delete of length 0 rejected | expected: "false" | actual: "false"
+  [PASS] delete of length -3 rejected | expected: "false" | actual: "false"
+  [PASS] delete beyond the end rejected | expected: "false" | actual: "false"
+  [PASS] replace of length 0 rejected | expected: "false" | actual: "false"
+  [PASS] replace beyond the end rejected | expected: "false" | actual: "false"
+  [PASS] document unchanged | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack size | expected: "0" | actual: "0"
+
+== T19 Boundary positions (first, last, whole document) [snapshot]
+  [PASS] insert at position 0 | expected: "Xabc" | actual: "Xabc"
+  [PASS] insert at position == length | expected: "XabcY" | actual: "XabcY"
+  [PASS] delete first character | expected: "abcY" | actual: "abcY"
+  [PASS] delete last character | expected: "abc" | actual: "abc"
+  [PASS] replace last character | expected: "abZ" | actual: "abZ"
+  [PASS] delete the whole document | expected: "" | actual: ""
+  [PASS] six undos restore the starting text | expected: "abc" | actual: "abc"
+
+== T19 Boundary positions (first, last, whole document) [inverse]
+  [PASS] insert at position 0 | expected: "Xabc" | actual: "Xabc"
+  [PASS] insert at position == length | expected: "XabcY" | actual: "XabcY"
+  [PASS] delete first character | expected: "abcY" | actual: "abcY"
+  [PASS] delete last character | expected: "abc" | actual: "abc"
+  [PASS] replace last character | expected: "abZ" | actual: "abZ"
+  [PASS] delete the whole document | expected: "" | actual: ""
+  [PASS] six undos restore the starting text | expected: "abc" | actual: "abc"
+
+== T20 Multiple consecutive undos [snapshot]
+  [PASS] after five inserts | expected: "abcde" | actual: "abcde"
+  [PASS] after three undos | expected: "ab" | actual: "ab"
+  [PASS] undo stack size | expected: "2" | actual: "2"
+  [PASS] redo stack size | expected: "3" | actual: "3"
+
+== T20 Multiple consecutive undos [inverse]
+  [PASS] after five inserts | expected: "abcde" | actual: "abcde"
+  [PASS] after three undos | expected: "ab" | actual: "ab"
+  [PASS] undo stack size | expected: "2" | actual: "2"
+  [PASS] redo stack size | expected: "3" | actual: "3"
+
+== T21 Multiple consecutive redos [snapshot]
+  [PASS] after five undos | expected: "" | actual: ""
+  [PASS] after three redos | expected: "abc" | actual: "abc"
+  [PASS] undo stack size | expected: "3" | actual: "3"
+  [PASS] redo stack size | expected: "2" | actual: "2"
+
+== T21 Multiple consecutive redos [inverse]
+  [PASS] after five undos | expected: "" | actual: ""
+  [PASS] after three redos | expected: "abc" | actual: "abc"
+  [PASS] undo stack size | expected: "3" | actual: "3"
+  [PASS] redo stack size | expected: "2" | actual: "2"
+
+== T22 edit-edit-undo-redo-new edit sequence [snapshot]
+  [PASS] two edits | expected: "Hello World" | actual: "Hello World"
+  [PASS] undo | expected: "Hello" | actual: "Hello"
+  [PASS] redo | expected: "Hello World" | actual: "Hello World"
+  [PASS] new edit after undo | expected: "Hello!" | actual: "Hello!"
+  [PASS] redo is now impossible | expected: "false" | actual: "false"
+  [PASS] undo the new edit | expected: "Hello" | actual: "Hello"
+  [PASS] undo the first edit | expected: "" | actual: ""
+  [PASS] one more undo is rejected | expected: "false" | actual: "false"
+
+== T22 edit-edit-undo-redo-new edit sequence [inverse]
+  [PASS] two edits | expected: "Hello World" | actual: "Hello World"
+  [PASS] undo | expected: "Hello" | actual: "Hello"
+  [PASS] redo | expected: "Hello World" | actual: "Hello World"
+  [PASS] new edit after undo | expected: "Hello!" | actual: "Hello!"
+  [PASS] redo is now impossible | expected: "false" | actual: "false"
+  [PASS] undo the new edit | expected: "Hello" | actual: "Hello"
+  [PASS] undo the first edit | expected: "" | actual: ""
+  [PASS] one more undo is rejected | expected: "false" | actual: "false"
+
+== T23 Switching implementation keeps text, clears history [snapshot]
+  [PASS] undo count before switch | expected: "1" | actual: "1"
+  [PASS] redo count before switch | expected: "1" | actual: "1"
+  [PASS] switch to same mode accepted | expected: "true" | actual: "true"
+  [PASS] same-mode switch keeps history | expected: "1" | actual: "1"
+  [PASS] document kept after switch | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack cleared by switch | expected: "0" | actual: "0"
+  [PASS] redo stack cleared by switch | expected: "0" | actual: "0"
+  [PASS] undo rejected right after switch | expected: "false" | actual: "false"
+  [PASS] edit in new mode | expected: "Hello there" | actual: "Hello there"
+  [PASS] undo in new mode | expected: "Hello" | actual: "Hello"
+  [PASS] document kept after switching back | expected: "Hello" | actual: "Hello"
+  [PASS] history cleared again | expected: "0" | actual: "0"
+
+== T23 Switching implementation keeps text, clears history [inverse]
+  [PASS] undo count before switch | expected: "1" | actual: "1"
+  [PASS] redo count before switch | expected: "1" | actual: "1"
+  [PASS] switch to same mode accepted | expected: "true" | actual: "true"
+  [PASS] same-mode switch keeps history | expected: "1" | actual: "1"
+  [PASS] document kept after switch | expected: "Hello" | actual: "Hello"
+  [PASS] undo stack cleared by switch | expected: "0" | actual: "0"
+  [PASS] redo stack cleared by switch | expected: "0" | actual: "0"
+  [PASS] undo rejected right after switch | expected: "false" | actual: "false"
+  [PASS] edit in new mode | expected: "Hello there" | actual: "Hello there"
+  [PASS] undo in new mode | expected: "Hello" | actual: "Hello"
+  [PASS] document kept after switching back | expected: "Hello" | actual: "Hello"
+  [PASS] history cleared again | expected: "0" | actual: "0"
+
+== T24 Edits on an empty document are rejected [snapshot]
+  [PASS] delete on empty document rejected | expected: "false" | actual: "false"
+  [PASS] replace on empty document rejected | expected: "false" | actual: "false"
+  [PASS] clear on empty document rejected | expected: "false" | actual: "false"
+  [PASS] undo stack size | expected: "0" | actual: "0"
+  [PASS] document | expected: "" | actual: ""
+
+== T24 Edits on an empty document are rejected [inverse]
+  [PASS] delete on empty document rejected | expected: "false" | actual: "false"
+  [PASS] replace on empty document rejected | expected: "false" | actual: "false"
+  [PASS] clear on empty document rejected | expected: "false" | actual: "false"
+  [PASS] undo stack size | expected: "0" | actual: "0"
+  [PASS] document | expected: "" | actual: ""
+
+== T25 Invalid edit does not clear redo history [snapshot]
+  [PASS] invalid insert rejected | expected: "false" | actual: "false"
+  [PASS] redo stack NOT cleared by an invalid edit | expected: "1" | actual: "1"
+  [PASS] redo still works | expected: "A" | actual: "A"
+
+== T25 Invalid edit does not clear redo history [inverse]
+  [PASS] invalid insert rejected | expected: "false" | actual: "false"
+  [PASS] redo stack NOT cleared by an invalid edit | expected: "1" | actual: "1"
+  [PASS] redo still works | expected: "A" | actual: "A"
+
+== T26 Clear document can be undone and redone [snapshot]
+  [PASS] clear accepted | expected: "true" | actual: "true"
+  [PASS] document after clear | expected: "" | actual: ""
+  [PASS] undo restores the cleared text | expected: "Hello" | actual: "Hello"
+  [PASS] redo clears again | expected: "" | actual: ""
+
+== T26 Clear document can be undone and redone [inverse]
+  [PASS] clear accepted | expected: "true" | actual: "true"
+  [PASS] document after clear | expected: "" | actual: ""
+  [PASS] undo restores the cleared text | expected: "Hello" | actual: "Hello"
+  [PASS] redo clears again | expected: "" | actual: ""
+
+== T27 New lines and symbols [snapshot]
+  [PASS] length counts the new line as 1 character | expected: "11" | actual: "11"
+  [PASS] replace the new line | expected: "line1 & line2" | actual: "line1 & line2"
+  [PASS] undo | expected: "line1
+line2" | actual: "line1
+line2"
+
+== T27 New lines and symbols [inverse]
+  [PASS] length counts the new line as 1 character | expected: "11" | actual: "11"
+  [PASS] replace the new line | expected: "line1 & line2" | actual: "line1 & line2"
+  [PASS] undo | expected: "line1
+line2" | actual: "line1
+line2"
+
+== T28 History shows the top of each stack [snapshot]
+  [PASS] history lines | expected: "2" | actual: "2"
+  [PASS] top of undo stack (snapshot taken before the last edit) | expected: "Snapshot of 2 chars: "Hi"" | actual: "Snapshot of 2 chars: "Hi""
+  [PASS] redo history lines | expected: "1" | actual: "1"
+  [PASS] top of redo stack | expected: "Snapshot of 3 chars: "Hi!"" | actual: "Snapshot of 3 chars: "Hi!""
+
+== T28 History shows the top of each stack [inverse]
+  [PASS] history lines | expected: "2" | actual: "2"
+  [PASS] top of undo stack (inverse of the last edit) | expected: "DELETE at 2: "!"" | actual: "DELETE at 2: "!""
+  [PASS] redo history lines | expected: "1" | actual: "1"
+  [PASS] top of redo stack | expected: "INSERT at 2: "!"" | actual: "INSERT at 2: "!""
+
+== T29 Custom Stack class (LIFO, peek, clear, empty)
+  [PASS] new stack is empty | expected: "true" | actual: "true"
+  [PASS] pop on empty stack returns default 0 | expected: "0" | actual: "0"
+  [PASS] size after 3 pushes | expected: "3" | actual: "3"
+  [PASS] peek shows the top (30) | expected: "30" | actual: "30"
+  [PASS] peek does not remove | expected: "3" | actual: "3"
+  [PASS] first pop is 30 (LIFO) | expected: "30" | actual: "30"
+  [PASS] second pop is 20 (LIFO) | expected: "20" | actual: "20"
+  [PASS] third pop is 10 (LIFO) | expected: "10" | actual: "10"
+  [PASS] empty after popping everything | expected: "true" | actual: "true"
+  [PASS] size after clear | expected: "0" | actual: "0"
+  [PASS] empty after clear | expected: "true" | actual: "true"
+
+== T30 Memory estimate: snapshot vs inverse
+  [PASS] snapshot history stores at least 5 full copies (>= 50000 bytes) | expected: "true" | actual: "true"
+  [PASS] inverse history is tiny (< 1000 bytes) | expected: "true" | actual: "true"
+  [PASS] snapshot history is larger than inverse history | expected: "true" | actual: "true"
+  [PASS] both documents are identical | expected: "xxxxxaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" | actual: "xxxxxaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+== T31 Same script on both approaches gives the same text
+  [PASS] snapshot final document | expected: "The slow brown fox" | actual: "The slow brown fox"
+  [PASS] inverse final document | expected: "The slow brown fox" | actual: "The slow brown fox"
+  [PASS] both approaches give the same document | expected: "The slow brown fox" | actual: "The slow brown fox"
+  [PASS] snapshot undo stack size (E1, E2, E3 remain) | expected: "3" | actual: "3"
+  [PASS] inverse undo stack size (E1, E2, E3 remain) | expected: "3" | actual: "3"
+  [PASS] snapshot redo stack size (E6, E5 waiting) | expected: "2" | actual: "2"
+  [PASS] inverse redo stack size (E6, E5 waiting) | expected: "2" | actual: "2"
+
+== T32 4000 random actions compared with an independent oracle
+  [PASS] the random run really mixed all kinds of actions (4000 steps: 1930 edits, 699 undos, 139 redos, 1232 rejected) | expected: "true" | actual: "true"
+  [PASS] steps where snapshot / inverse / oracle disagreed | expected: "0" | actual: "0"
+  [PASS] final documents of both approaches are identical (length 1490) | expected: "true" | actual: "true"
+
+==============================================
+Test runs : 60  (T01-T28 run twice: once per approach)
+Passed    : 60
+Failed    : 0
+Checks    : 241 total, 0 failed
+
+Saved every check to results/test_results.csv
+RESULT: ALL TESTS PASSED
